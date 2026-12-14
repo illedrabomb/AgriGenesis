@@ -10,6 +10,13 @@ final class ResearchCrossingGroups {
         }
     }
     record Group(Parents parents, List<String> children) {}
+    /** Use the current server catalogue when available, while retaining per-book discovery masking. */
+    static List<Group> forSpecies(String species, List<MutationHint> saved, Set<String> unlocked,
+                                  dev.illedrabomb.agrigenesis.data.PlantConditionsView current) {
+        List<MutationHint> hints = current == null ? saved : current.mutations().stream()
+                .map(m -> new MutationHint(m.parentA(), m.parentB(), m.childPlantId())).toList();
+        return forSpecies(species, hints, unlocked);
+    }
     static List<Group> forSpecies(String species, List<MutationHint> hints, Set<String> unlocked) {
         Map<Parents, Set<String>> groups = new LinkedHashMap<>();
         for (var hint : hints) {

@@ -43,6 +43,19 @@ public final class PatchouliPlantComponent implements ICustomComponent {
             ResearchPlantPictures.draw(g,id,i+stageOffset,stages,x+36+(i%2)*18,y+24+(i/2)*16,14);
         }
         if (stages>4) g.drawString(font, "+", x+94,y+36,0x403020,false);
+        plant.ifPresent(p -> {
+            var soilIcons = dev.illedrabomb.agrigenesis.content.PlantConditionRows.plant(p).getFirst().icons();
+            if (!soilIcons.isEmpty()) {
+                var soilId = net.minecraft.resources.ResourceLocation.tryParse(
+                        soilIcons.get((int) ((System.currentTimeMillis() / 1400) % soilIcons.size())));
+                if (soilId != null) net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(soilId).ifPresent(item -> {
+                    var stack = new net.minecraft.world.item.ItemStack(item);
+                    g.renderItem(stack, x+12, y+24);
+                    if (context.isAreaHovered(mouseX, mouseY, x+12, y+24, 16, 16))
+                        context.setHoverTooltipComponents(List.of(stack.getHoverName()));
+                });
+            }
+        });
         if (plant.isPresent() && !plant.get().harvestProducts().isEmpty()) {
             var products = plant.get().harvestProducts();
             harvestOffset = Math.floorMod(harvestOffset, products.size());

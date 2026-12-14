@@ -233,6 +233,18 @@ public final class VanillaResearchBookScreen extends Screen {
             int total = Math.max(1, stageCount);
             ResearchPlantPictures.draw(g, species, total - 1, total, left + half / 2 - 24, ly + 4, 48);
             hover(mouseX, mouseY, left + half / 2 - 24, ly + 4, 48, 48, speciesTooltip(species));
+            if (entry != null) {
+                var soilIcons = dev.illedrabomb.agrigenesis.content.PlantConditionRows.plant(entry).getFirst().icons();
+                if (!soilIcons.isEmpty()) {
+                    var soilId = net.minecraft.resources.ResourceLocation.tryParse(
+                            soilIcons.get((int) ((System.currentTimeMillis() / 1400) % soilIcons.size())));
+                    if (soilId != null) net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(soilId).ifPresent(item -> {
+                        var soilStack = new ItemStack(item);
+                        g.renderItem(soilStack, left + 10, ly + 12);
+                        hover(mouseX, mouseY, left + 10, ly + 12, 16, 16, soilStack.getHoverName());
+                    });
+                }
+            }
             for (int i = 0; i < stageCount; i++) {
                 int sx = left + 9 + (i % columns) * 25;
                 int sy = ly + 55 + (i / columns) * 31;
@@ -272,7 +284,7 @@ public final class VanillaResearchBookScreen extends Screen {
             g.disableScissor();
             scrollbar(g, mid - 7, start, bottom - 6, leftScroll, leftMax);
 
-            var recipes = ResearchCrossingGroups.forSpecies(species, mutations, unlocked);
+            var recipes = ResearchCrossingGroups.forSpecies(species, mutations, unlocked, view);
             List<List<List<FormattedCharSequence>>> details = new ArrayList<>();
             int recipeHeight = 0;
             for (var group : recipes) {

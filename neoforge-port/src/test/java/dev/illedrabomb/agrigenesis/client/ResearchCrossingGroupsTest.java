@@ -16,4 +16,18 @@ class ResearchCrossingGroupsTest {
     @Test void unrelatedPairIsExcluded() {
         assertTrue(ResearchCrossingGroups.forSpecies("x", List.of(new MutationHint("a","b","c")), Set.of("c")).isEmpty());
     }
+    @Test void liveCatalogueRestoresOwnRecipeWithoutRevealingUnknownChildren() {
+        var plants = List.of("minecraft:a", "minecraft:b", "minecraft:c", "minecraft:secret").stream()
+                .map(id -> new dev.illedrabomb.agrigenesis.data.PlantConditionsView.Entry(id, List.of(),
+                        dev.illedrabomb.agrigenesis.data.PlantRequirements.defaultFarmland(),
+                        dev.illedrabomb.agrigenesis.data.PlantConditionsView.SiteRule.NONE)).toList();
+        var rules = new dev.illedrabomb.agrigenesis.data.PlantConditionsView(plants, List.of(
+                new dev.illedrabomb.agrigenesis.data.MutationDefinition("minecraft:c", "minecraft:a", "minecraft:b", .5),
+                new dev.illedrabomb.agrigenesis.data.MutationDefinition("minecraft:secret", "minecraft:a", "minecraft:b", .5)));
+        var found = ResearchCrossingGroups.forSpecies("minecraft:c", List.of(), Set.of("minecraft:c"), rules);
+        assertEquals(1, found.size());
+        assertEquals(List.of("minecraft:c"), found.getFirst().children());
+        assertTrue(ResearchCrossingGroups.forSpecies("minecraft:c", List.of(), Set.of("minecraft:c"),
+                new dev.illedrabomb.agrigenesis.data.PlantConditionsView(List.of(), List.of())).isEmpty());
+    }
 }

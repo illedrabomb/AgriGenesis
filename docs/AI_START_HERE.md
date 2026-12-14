@@ -1,5 +1,7 @@
 # AgriCraft NeoForge 1.21.1 – Schnelleinstieg für neue Chats
 
+**Aktuell (14.12.2026):** 1.1.1-beta.4 Playtest ausgewertet; Beta-5-Änderungen und offene Create-/Harkenbefunde siehe [Playtestbericht](PLAYTEST_1_1_1_BETA4_2026_12_14.md). Bestehender Server/Client laufen mit Beta 4; Beta 5 ist noch nicht im Spiel abgenommen.
+
 **Gießkannen P2:** separates `:watering-cans`-Add-on im Quellstand; Nutzer-JAR intern 1.0.6, Basisfehler im Multiplayer 1.0 reproduziert. [Analyse und Nachtests](TODO_V1_1_WATERING_CANS.md). Kein Add-on-Build oder Laufzeittest; Core-Gate zuerst.
 
 **1.1-Spieltestkandidat (09.12.2026):** `1.1.0-beta.1`, gebaut auf Basis

@@ -37,7 +37,19 @@ public final class PlantConditionRows {
             soil=Component.translatableWithFallback("tag.block."+id.replace(':','.'),"#"+id);
             var key=ResourceLocation.tryParse(id);
             if(key!=null) BuiltInRegistries.BLOCK.getTag(TagKey.create(Registries.BLOCK,key)).ifPresent(tag->
-                    tag.stream().map(h->h.value().asItem()).filter(i->i!=Items.AIR).limit(16)
+                    tag.stream().filter(h -> {
+                        var block = h.value();
+                        if (!WaterPadBlock.isPad(block.defaultBlockState())) return true;
+                        // Show a basin only if some valid Strength can use its fixed humidity.
+                        return WaterPadRules.allowsHumidity(WaterPadRules.basinHumidity(block.defaultBlockState()),
+                                r.soilChemistry().humidity(), 10);
+                    }).map(h -> {
+                        var state = h.value().defaultBlockState();
+                        // Filled and straw basins have no block item; show their contents.
+                        if (WaterPadBlock.isFilled(state)) return Items.WATER_BUCKET;
+                        if (WaterPadBlock.isStraw(state)) return Items.HAY_BLOCK;
+                        return h.value().asItem();
+                    }).filter(i->i!=Items.AIR).limit(16)
                             .forEach(i->icons.add(BuiltInRegistries.ITEM.getKey(i).toString())));
         }
         rows.add(new Row(Component.translatable("conditions.agrigenesis.soil"),soil,icons,false));

@@ -33,7 +33,8 @@ public final class PatchouliCrossingComponent implements ICustomComponent {
         if(selected.isEmpty()) { message(g,"screen.agrigenesis.patchouli.no_discoveries",y); return; }
         String id=selected.get();
         if(!Objects.equals(previousSpecies,id)){offset=0;states.clear();previousSpecies=id;}
-        var groups=ResearchCrossingGroups.forSpecies(id,snapshot.get().mutations(),known);
+        var groups=ResearchCrossingGroups.forSpecies(id,snapshot.get().mutations(),known,
+                ClientPlantConditions.current().orElse(null));
         offset=Math.max(0,Math.min(offset,Math.max(0,groups.size()-2)));
         visible=groups.subList(offset,Math.min(offset+2,groups.size()));
         var font=Minecraft.getInstance().font;
