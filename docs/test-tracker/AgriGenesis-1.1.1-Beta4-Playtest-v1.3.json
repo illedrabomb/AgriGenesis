@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 2,
+  "suiteId": "agrigenesis-1.1.1-beta4-playtest-v1.3",
+  "title": "AgriGenesis 1.1.1 Beta 4 – Verständlicher Playtest v1.3",
+  "description": "Manueller Nachtest der neuen Funktionen und offenen Punkte; kein Mehrspielertest. Fehlende Mods oder unklare Voraussetzungen als blockiert markieren. Die Create-Fälle benötigen zusätzlich Create 6.0.10 und das passende Create-Add-on. Forschungbücher sind während der Testphase über Creative erhältlich; Rezepte folgen später. Ergebnisse aus früheren Suiten bleiben getrennt.",
+  "environment": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge",
+    "build": "AgriGenesis 1.1.1-beta.4; passende Pam- und Create-Add-ons beta.4",
+    "create": "6.0.10 für Create-Fälle",
+    "testart": "Manuell; ohne Mehrspielerfälle"
+  },
+  "tests": [
+    {
+      "id": "START-01",
+      "category": "01 Vorbereitung",
+      "title": "Beta starten und Version prüfen",
+      "summary": "Spiel und Welt starten ohne modbezogene Fehlermeldung. Fehlende Erweiterungen als blockiert vermerken.",
+      "steps": [
+        "Minecraft mit NeoForge 1.21.1 und AgriGenesis 1.1.1-beta.4 starten. Auf dem Testserver muss dieselbe Hauptmod-Version laufen.",
+        "Für Pam die passende Pam-Erweiterung beta.4 laden. Für die Create-Fälle zusätzlich Create 6.0.10 und die Create-Erweiterung beta.4 auf Client und Server installieren.",
+        "Welt öffnen oder dem Testserver beitreten; Modliste und Fehlermeldungen prüfen."
+      ],
+      "expected": "Spiel und Welt starten ohne modbezogene Fehlermeldung. Fehlende Erweiterungen als blockiert vermerken.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "RAKE-01",
+      "category": "02 Samenharke",
+      "title": "Samenharke herstellen",
+      "summary": "Eine Samenharke entsteht. Das aktuelle Symbol sieht vorläufig wie eine Eisenhacke aus.",
+      "steps": [
+        "Am Werktisch drei Eisenklumpen in die oberste Reihe legen. In die Mitte der zweiten und dritten Reihe jeweils einen Stock legen.",
+        "Die hergestellte Samenharke entnehmen und im Inventar ansehen."
+      ],
+      "expected": "Eine Samenharke entsteht. Das aktuelle Symbol sieht vorläufig wie eine Eisenhacke aus.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "RAKE-02",
+      "category": "02 Samenharke",
+      "title": "Samen entfernen, Stäbe behalten",
+      "summary": "Die Pflanze verschwindet, ein Samen wird zurückgegeben und die Crop Sticks bleiben stehen. Es gibt keine Ernteprodukte.",
+      "steps": [
+        "Karottensamen in Crop Sticks pflanzen. Samenharke in die Hand nehmen und die Pflanze rechtsklicken.",
+        "Das Feld und den erhaltenen Samen kontrollieren."
+      ],
+      "expected": "Die Pflanze verschwindet, ein Samen wird zurückgegeben und die Crop Sticks bleiben stehen. Es gibt keine Ernteprodukte.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "RAKE-03",
+      "category": "02 Samenharke",
+      "title": "Genetik beim Entfernen erhalten",
+      "summary": "Es ist derselbe Samen mit 10/10/10; die Analyseinformationen bleiben erhalten.",
+      "steps": [
+        "Einen 10/10/10-Karottensamen mit dem Befehl erzeugen und im Analyzer untersuchen. Werte und Analysestatus merken.",
+        "Samen pflanzen, mit der Samenharke entfernen und den zurückerhaltenen Samen erneut ansehen oder analysieren."
+      ],
+      "expected": "Es ist derselbe Samen mit 10/10/10; die Analyseinformationen bleiben erhalten.",
+      "commands": [
+        "/agrigenesis testseed minecraft:carrot_plant 10 10 10"
+      ],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "RAKE-04",
+      "category": "02 Samenharke",
+      "title": "Leere Crop Sticks mit Harke anklicken",
+      "summary": "Die Stäbe bleiben unverändert, es erscheinen keine Gegenstände und die Harke verliert keine Haltbarkeit.",
+      "steps": [
+        "Leere einzelne Crop Sticks und leere doppelte Crop Sticks aufstellen.",
+        "Beide mit der Samenharke rechtsklicken und vorher/nachher ihre Haltbarkeit ansehen."
+      ],
+      "expected": "Die Stäbe bleiben unverändert, es erscheinen keine Gegenstände und die Harke verliert keine Haltbarkeit.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "RAKE-05",
+      "category": "02 Samenharke",
+      "title": "Reife Pflanze entfernen",
+      "summary": "Ein Samen wird zurückgegeben, die Stäbe bleiben und zusätzliche Ernteprodukte entstehen nicht.",
+      "steps": [
+        "Eine Karotte auf Crop Sticks bis zur Reife wachsen lassen. Inventar vor dem Versuch ansehen.",
+        "Die reife Pflanze mit der Samenharke entfernen und erhaltene Gegenstände zählen."
+      ],
+      "expected": "Ein Samen wird zurückgegeben, die Stäbe bleiben und zusätzliche Ernteprodukte entstehen nicht.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "RAKE-06",
+      "category": "02 Samenharke",
+      "title": "Samen bei vollem Inventar retten",
+      "summary": "Der Samen geht nicht verloren und wird nicht vervielfältigt; die Stäbe bleiben stehen.",
+      "steps": [
+        "Inventar vollständig füllen und eine bepflanzte Crop Stick vorbereiten.",
+        "Pflanze mit der Samenharke entfernen und Boden sowie Inventar nach dem Samen absuchen."
+      ],
+      "expected": "Der Samen geht nicht verloren und wird nicht vervielfältigt; die Stäbe bleiben stehen.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "BOOK-01",
+      "category": "03 Forschungsbücher",
+      "title": "Beide neuen Bücher öffnen",
+      "summary": "Beide Bücher lassen sich öffnen; Text und Bilder sind lesbar, Schaltflächen liegen über dem Buch und funktionieren.",
+      "steps": [
+        "Im Kreativinventar beide neuen Forschungsbücher suchen und jeweils in die Hand nehmen.",
+        "Beide nacheinander öffnen, Seiten wechseln und den Text scrollen."
+      ],
+      "expected": "Beide Bücher lassen sich öffnen; Text und Bilder sind lesbar, Schaltflächen liegen über dem Buch und funktionieren.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "BOOK-02",
+      "category": "03 Forschungsbücher",
+      "title": "Bücher im normalen Analyzer öffnen",
+      "summary": "Jedes eingelegte Buch öffnet sich über den Buchknopf; beim Schließen bleiben die Gegenstände erhalten.",
+      "steps": [
+        "Den normalen Analyzer öffnen und eines der neuen Bücher in den dafür vorgesehenen Buchplatz legen.",
+        "Den Buchknopf drücken, Buch schließen und den Vorgang mit dem anderen neuen Buch sowie dem bisherigen Journal wiederholen."
+      ],
+      "expected": "Jedes eingelegte Buch öffnet sich über den Buchknopf; beim Schließen bleiben die Gegenstände erhalten.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "BOOK-03",
+      "category": "03 Forschungsbücher",
+      "title": "Bücher im experimentellen Analyzer öffnen",
+      "summary": "Alle drei Bücher lassen sich auch hier öffnen; kein Gegenstand verschwindet oder wird vertauscht.",
+      "steps": [
+        "Den experimentellen Analyzer aus dem Kreativinventar nehmen und öffnen.",
+        "Die beiden neuen Bücher und das bisherige Journal nacheinander in den Buchplatz legen und über den Buchknopf öffnen."
+      ],
+      "expected": "Alle drei Bücher lassen sich auch hier öffnen; kein Gegenstand verschwindet oder wird vertauscht.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "BOOK-04",
+      "category": "03 Forschungsbücher",
+      "title": "Unbekannte Kreuzungen bleiben verborgen",
+      "summary": "Die Anzahl möglicher Kombinationen ist sichtbar; noch unbekannte Eltern oder Kinder werden nicht vorzeitig namentlich verraten.",
+      "steps": [
+        "In einem Forschungsbuch eine Pflanze mit noch nicht vollständig entdeckten Kreuzungen öffnen.",
+        "Die Anzahl möglicher Kreuzungen und die angezeigten Namen ansehen. Falls nötig eine weitere Pflanze analysieren und erneut nachsehen."
+      ],
+      "expected": "Die Anzahl möglicher Kombinationen ist sichtbar; noch unbekannte Eltern oder Kinder werden nicht vorzeitig namentlich verraten.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "BOOK-05",
+      "category": "03 Forschungsbücher",
+      "title": "Entdeckungen bleiben im jeweiligen Buch",
+      "summary": "Die Entdeckungen bleiben beim jeweiligen Buch und vermischen sich nicht.",
+      "steps": [
+        "Zwei Forschungsbücher derselben Art bereitlegen. In einem eine Pflanze entdecken; das andere unverändert lassen.",
+        "Beide Bücher abwechselnd öffnen und ihre Pflanzenlisten vergleichen."
+      ],
+      "expected": "Die Entdeckungen bleiben beim jeweiligen Buch und vermischen sich nicht.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "BOOK-06",
+      "category": "03 Forschungsbücher",
+      "title": "Kreuzungsangaben sind verständlich",
+      "summary": "Der Text erklärt die bedingte Regelchance; er stellt sie nicht als garantierte Gesamtchance für das Kind dar.",
+      "steps": [
+        "Bei einer bekannten Kreuzung die Details im Forschungsbuch und, falls vorhanden, in JEI öffnen.",
+        "Prozentangabe und zugehörigen Erklärungstext ansehen."
+      ],
+      "expected": "Der Text erklärt die bedingte Regelchance; er stellt sie nicht als garantierte Gesamtchance für das Kind dar.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "BED-01",
+      "category": "04 Beete",
+      "title": "Stroh einfüllen und entfernen",
+      "summary": "Das Beet zeigt das Stroh und ist nach dem Entfernen wieder leer.",
+      "steps": [
+        "Mit einer Schaufel ein tiefes Beet vorbereiten und Stroh einfüllen.",
+        "Das Stroh bei leerem Beet wieder entfernen und das Beet ansehen."
+      ],
+      "expected": "Das Beet zeigt das Stroh und ist nach dem Entfernen wieder leer.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "BED-02",
+      "category": "04 Beete",
+      "title": "Beet und Bepflanzung vergleichen",
+      "summary": "Pflanzen und Crop Sticks werden passend zum Beet dargestellt. Für jede Kombination notieren, ob Pflanzen möglich ist; bei unklarer Eignung keinen PASS raten.",
+      "steps": [
+        "Tiefe Beete leer, mit Wasser und mit Stroh vorbereiten und jeweils Crop Sticks darauf setzen.",
+        "Mit Weizen und Alfalfa prüfen, auf welchen Varianten sie sich pflanzen lassen und wo die Pflanze dargestellt wird."
+      ],
+      "expected": "Pflanzen und Crop Sticks werden passend zum Beet dargestellt. Für jede Kombination notieren, ob Pflanzen möglich ist; bei unklarer Eignung keinen PASS raten.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "BED-03",
+      "category": "04 Beete",
+      "title": "Beetfüllung bei Pflanze geschützt",
+      "summary": "Solange eine Pflanze wächst, lassen sich Wasser beziehungsweise Stroh nicht entfernen.",
+      "steps": [
+        "Eine Pflanze in einem geeigneten wassergefüllten tiefen Beet setzen. Versuchen, das Wasser mit einem Eimer zu entfernen.",
+        "Dasselbe mit einer geeigneten Pflanze auf einem strohgefüllten Beet und dem Stroh versuchen."
+      ],
+      "expected": "Solange eine Pflanze wächst, lassen sich Wasser beziehungsweise Stroh nicht entfernen.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "BED-04",
+      "category": "04 Beete",
+      "title": "Anleitung im Journal und in JEI",
+      "summary": "Journal und JEI erklären die Varianten mit Wasser und Stroh verständlich und lesbar.",
+      "steps": [
+        "Das bisherige Journal öffnen und die Erklärung zum tiefen Beet suchen.",
+        "In JEI das tiefe Beet nachschlagen und die Informationsseite öffnen."
+      ],
+      "expected": "Journal und JEI erklären die Varianten mit Wasser und Stroh verständlich und lesbar.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "WATER-01",
+      "category": "05 Gießen und Kreuzung",
+      "title": "Leere Kreuzungsstäbe gießen",
+      "summary": "Das Gießen unterstützt Kreuzungsversuche; ein Kind entsteht weiterhin zufällig, nicht garantiert bei jedem Gießen.",
+      "steps": [
+        "Zwei geeignete, ausgewachsene Elternpflanzen mit leeren doppelten Crop Sticks dazwischen vorbereiten.",
+        "Eine Gießkanne mit Wasser füllen und auf die doppelten Stäbe richten. Beobachten, ob Wasser verbraucht wird und später ein Kind entsteht."
+      ],
+      "expected": "Das Gießen unterstützt Kreuzungsversuche; ein Kind entsteht weiterhin zufällig, nicht garantiert bei jedem Gießen.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "WATER-02",
+      "category": "05 Gießen und Kreuzung",
+      "title": "Leere einzelne Stäbe und Pflanzen gießen",
+      "summary": "Die Gießkanne funktioniert bei Pflanzen; leere einzelne Stäbe lösen keinen Kreuzungsversuch aus.",
+      "steps": [
+        "Leere einzelne Crop Sticks sowie eine wachsende Pflanze vorbereiten.",
+        "Beide nacheinander mit der Gießkanne begießen und Wasserverbrauch sowie Wachstum beobachten."
+      ],
+      "expected": "Die Gießkanne funktioniert bei Pflanzen; leere einzelne Stäbe lösen keinen Kreuzungsversuch aus.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "FRUIT-01",
+      "category": "06 Darstellung",
+      "title": "Kürbis und Melone vergleichen",
+      "summary": "Die Kürbisfrucht ist kleiner als zuvor und sitzt passend in den Stäben; die Melonengröße ist unverändert.",
+      "steps": [
+        "Kürbis und Melone in Crop Sticks bis zur Fruchtbildung wachsen lassen.",
+        "Größe und Position der Früchte mit dem bisherigen Erscheinungsbild vergleichen."
+      ],
+      "expected": "Die Kürbisfrucht ist kleiner als zuvor und sitzt passend in den Stäben; die Melonengröße ist unverändert.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "CREATE-01",
+      "category": "07 Create-Ernte",
+      "title": "Reife Pflanze automatisch ernten",
+      "summary": "Die reife Pflanze wird geerntet, die Crop Sticks und ihre Pflanze bleiben erhalten und die Ernte gelangt in die Create-Sammlung.",
+      "steps": [
+        "Create 6.0.10 und AgriGenesis Create Compatibility beta.4 auf Client und Server laden. Eine reife Karotte in Crop Sticks vorbereiten.",
+        "Einen Create Mechanical Harvester an einer bewegten Konstruktion über die Pflanze fahren lassen; eingesammelte Gegenstände und Feld prüfen."
+      ],
+      "expected": "Die reife Pflanze wird geerntet, die Crop Sticks und ihre Pflanze bleiben erhalten und die Ernte gelangt in die Create-Sammlung.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "CREATE-02",
+      "category": "07 Create-Ernte",
+      "title": "Unreife Pflanzen und leere Stäbe schonen",
+      "summary": "Unreife Pflanze und leere Crop Sticks bleiben erhalten; es erscheinen keine unberechtigten Erträge.",
+      "steps": [
+        "Eine unreife Pflanze, leere einzelne und leere doppelte Crop Sticks in die Fahrbahn des Harvesters setzen.",
+        "Den Harvester darüber fahren lassen und alle drei Stellen ansehen."
+      ],
+      "expected": "Unreife Pflanze und leere Crop Sticks bleiben erhalten; es erscheinen keine unberechtigten Erträge.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "CREATE-03",
+      "category": "07 Create-Ernte",
+      "title": "Mehrfach ernten und Gene behalten",
+      "summary": "Beide Ernten funktionieren, die Crop Sticks bleiben und der zurückgewonnene Samen behält 10/10/10.",
+      "steps": [
+        "Eine analysierte 10/10/10-Karotte in Crop Sticks pflanzen und reif werden lassen.",
+        "Mit Create ernten, erneut wachsen lassen und ein zweites Mal ernten. Anschließend den Samen mit der Harke entfernen und prüfen."
+      ],
+      "expected": "Beide Ernten funktionieren, die Crop Sticks bleiben und der zurückgewonnene Samen behält 10/10/10.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "CREATE-04",
+      "category": "07 Create-Ernte",
+      "title": "Ernte bei vollem Speicher",
+      "summary": "Die Pflanze und ihre Crop Sticks bleiben erhalten; die Ernte geht nicht unbemerkt verloren und wird nicht verdoppelt.",
+      "steps": [
+        "Den Speicher der Create-Konstruktion füllen und eine reife Pflanze in die Fahrbahn setzen.",
+        "Den Harvester auslösen und Inventar, Konstruktion und Boden auf die Ernte prüfen."
+      ],
+      "expected": "Die Pflanze und ihre Crop Sticks bleiben erhalten; die Ernte geht nicht unbemerkt verloren und wird nicht verdoppelt.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    },
+    {
+      "id": "CREATE-05",
+      "category": "07 Create-Ernte",
+      "title": "Kürbis automatisch ernten",
+      "summary": "Die Ernte wird wie beim normalen Ernten behandelt; die Crop Sticks bleiben erhalten und es entstehen keine doppelten Früchte.",
+      "steps": [
+        "Eine Kürbispflanze in Crop Sticks bis zur Fruchtbildung wachsen lassen.",
+        "Den Create-Harvester über das Feld bewegen und Pflanze sowie eingesammelte Ernte ansehen."
+      ],
+      "expected": "Die Ernte wird wie beim normalen Ernten behandelt; die Crop Sticks bleiben erhalten und es entstehen keine doppelten Früchte.",
+      "commands": [],
+      "source": "docs/STATUS_1_1_1_2026_12_10.md"
+    }
+  ]
+}
