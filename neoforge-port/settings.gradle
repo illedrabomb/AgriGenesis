@@ -12,3 +12,6 @@ project(':create-compat').projectDir = file('addons/create-compat')
 
 include ":mekanism-compat"
 project(":mekanism-compat").projectDir = file("addons/mekanism-compat")
+
+include ":minecolonies-compat"
+project(":minecolonies-compat").projectDir = file("addons/minecolonies-compat")

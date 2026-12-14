@@ -2,6 +2,8 @@
 
 **Mekanism (14.12.2026):** Separates Add-on mit Rezepten für genetische Samen; Integrations- und Spielteststatus im [Add-on-README](../neoforge-port/addons/mekanism-compat/README.md).
 
+**MineColonies (14.12.2026):** Experimentelles Ernte-Add-on für bereits bepflanzte Crop Sticks; [Funktionen und offene Spieltests](../neoforge-port/addons/minecolonies-compat/README.md).
+
 **Aktuell (14.12.2026):** 1.1.1-beta.4 Playtest ausgewertet; Beta-5-Änderungen und offene Create-/Harkenbefunde siehe [Playtestbericht](PLAYTEST_1_1_1_BETA4_2026_12_14.md). Bestehender Server/Client laufen mit Beta 4; Beta 5 ist noch nicht im Spiel abgenommen.
 
 **Gießkannen P2:** separates `:watering-cans`-Add-on im Quellstand; Nutzer-JAR intern 1.0.6, Basisfehler im Multiplayer 1.0 reproduziert. [Analyse und Nachtests](TODO_V1_1_WATERING_CANS.md). Kein Add-on-Build oder Laufzeittest; Core-Gate zuerst.
