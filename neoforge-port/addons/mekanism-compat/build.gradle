@@ -1,0 +1,28 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+group = rootProject.mod_group_id
+version = rootProject.mod_version
+base { archivesName = 'agrigenesis_mekanism' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = rootProject.neo_version
+    mods { 'agrigenesis_mekanism' { sourceSet(sourceSets.main) } }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+def addonMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    def values = [mod_version: rootProject.mod_version, mod_license: rootProject.mod_license,
+        neo_version: rootProject.neo_version, minecraft_version_range: rootProject.minecraft_version_range,
+        loader_version_range: rootProject.loader_version_range]
+    inputs.properties values
+    expand values
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir addonMetadata
+neoForge.ideSyncTask addonMetadata
+tasks.named('jar', Jar) {
+    from(rootProject.file('LICENSE')) { into 'META-INF'; rename { 'LICENSE-AgriCraft.txt' } }
+    from(rootProject.file('CREDITS.md')) { into 'META-INF' }
+}

@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+[[mods]]
+modId="agrigenesis_mekanism"
+version="${mod_version}"
+displayName="AgriGenesis - Mekanism Compatibility"
+description="""Optional Mekanism processing recipes for AgriGenesis genetic seeds."""
+[[dependencies.agrigenesis_mekanism]]
+modId="neoforge"
+type="required"
+versionRange="[${neo_version},)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.agrigenesis_mekanism]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"
+[[dependencies.agrigenesis_mekanism]]
+modId="agrigenesis"
+type="required"
+versionRange="[${mod_version}]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.agrigenesis_mekanism]]
+modId="mekanism"
+type="required"
+versionRange="[10.7.19]"
+ordering="AFTER"
+side="BOTH"

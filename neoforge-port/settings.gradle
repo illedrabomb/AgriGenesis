@@ -9,3 +9,6 @@ project(':farmers-delight').projectDir = file('addons/farmers-delight')
 
 include ':create-compat'
 project(':create-compat').projectDir = file('addons/create-compat')
+
+include ":mekanism-compat"
+project(":mekanism-compat").projectDir = file("addons/mekanism-compat")
