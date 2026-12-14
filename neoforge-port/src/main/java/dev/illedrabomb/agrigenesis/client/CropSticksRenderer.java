@@ -55,9 +55,8 @@ public final class CropSticksRenderer implements BlockEntityRenderer<CropSticksB
         if (isGourd && crop.getBlockState().getValue(CropSticksBlock.FRUIT)
                 && crop.fruitDirection() == null && crop.fruitToken() == null) {
             poses.pushPose();
-            // Both internal fruits are reduced by 15% from their beta.4 size.
-            float fruitScale = 0.74F * 0.85F * 0.85F
-                    * (genome.plantId().equals("minecraft:pumpkin_plant") ? 0.85F : 1.0F);
+            // Both fruits are equal, 15% smaller than the beta.4 pumpkin.
+            float fruitScale = 0.74F * 0.85F * 0.85F * 0.85F;
             double inset = (1.0D - fruitScale) / 2.0D;
             poses.translate(inset, 0.05D, inset);
             poses.scale(fruitScale, fruitScale, fruitScale);
