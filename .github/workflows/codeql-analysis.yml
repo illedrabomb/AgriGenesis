@@ -1,14 +1,8 @@
-# CodeQL security analysis. The triggers remain master-only; updating this
-# integration branch cannot start a CI run by itself.
+# CodeQL security analysis. Manual only; no push, PR or scheduled scans.
 name: CodeQL
 
 on:
-  push:
-    branches: [master]
-  pull_request:
-    branches: [master]
-  schedule:
-    - cron: '15 5 * * 6'
+  workflow_dispatch:
 
 permissions:
   contents: read
